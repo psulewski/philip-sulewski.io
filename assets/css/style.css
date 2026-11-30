@@ -2235,17 +2235,6 @@ textarea.form-input::-webkit-resizer { display: none; }
     linear-gradient(160deg, hsl(224, 38%, 9%) 0%, hsl(228, 42%, 5%) 100%);
 }
 
-.coauthor-graph::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(hsla(210, 80%, 75%, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, hsla(210, 80%, 75%, 0.055) 1px, transparent 1px);
-  background-size: 28px 28px;
-  pointer-events: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
 
   .coauthor-graph-wrapper { animation: coauthor-glow-pulse 6s ease-in-out infinite; }

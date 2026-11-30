@@ -2071,21 +2071,25 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
         return `rgba(${r}, ${g}, ${b}, ${a})`;
       }
 
-      // Co-author data (surname: [full name, papers with me])
+      // Co-author data (surname: [full name, papers with me, fixed hue in degrees])
+      // Hues are fixed per person (not derived from list position/count) so the
+      // palette stays stable as co-authors are added — a curated blue/violet/pink
+      // spread that stays cohesive with the card's navy background, plus two warm
+      // accents (amber, coral) to pick out the most frequent collaborators.
       const coauthors = {
-        'Kietzmann': ['T. C. Kietzmann', 12],
-        'König': ['P. König', 9],
-        'Amme': ['C. Amme', 9],
-        'Hebart': ['M. N. Hebart', 6],
-        'Spaak': ['E. Spaak', 3],
-        'Kriegeskorte': ['N. Kriegeskorte', 2],
-        'Nortmann': ['T. Nortmann', 2],
-        'Kouider': ['S. Kouider', 1],
-        'Rebouillat': ['B. Rebouillat', 1],
-        'Peelen': ['M. V. Peelen', 1],
-        'Bai': ['S. Bai', 1],
-        'Braatz': ['M. Braatz', 1],
-        'Kämmer': ['L. Kämmer', 2]
+        'Kietzmann': ['T. C. Kietzmann', 12, 38],
+        'König': ['P. König', 9, 190],
+        'Amme': ['C. Amme', 9, 265],
+        'Hebart': ['M. N. Hebart', 6, 322],
+        'Spaak': ['E. Spaak', 3, 172],
+        'Kriegeskorte': ['N. Kriegeskorte', 2, 245],
+        'Nortmann': ['T. Nortmann', 2, 14],
+        'Kouider': ['S. Kouider', 1, 285],
+        'Rebouillat': ['B. Rebouillat', 1, 340],
+        'Peelen': ['M. V. Peelen', 1, 150],
+        'Bai': ['S. Bai', 1, 225],
+        'Braatz': ['M. Braatz', 1, 300],
+        'Kämmer': ['L. Kämmer', 2, 205]
       };
 
       // Co-author collaboration edges (who appears together on papers)
@@ -2156,18 +2160,17 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
 
       const edges = new vis.DataSet([]);
 
-      // Add co-author nodes, each a saturated hue from a glowing HSV spectrum
+      // Add co-author nodes, each at its own fixed jewel-tone hue
       const coauthorKeys = Object.keys(coauthors);
-      const numCoauthors = coauthorKeys.length;
 
       // base opacity per edge id, restored when the pointer leaves a node
       const edgeBaseOpacity = {};
 
-      coauthorKeys.forEach((surname, index) => {
-        const [fullName, papers] = coauthors[surname];
-        const hue = index / numCoauthors; // Distribute hue across spectrum
-        const saturation = 0.72;
-        const value = 1;
+      coauthorKeys.forEach((surname) => {
+        const [fullName, papers, hueDegrees] = coauthors[surname];
+        const hue = hueDegrees / 360;
+        const saturation = 0.62;
+        const value = 0.95;
         const bgColor = hsvToHex(hue, saturation, value);
         const borderColor = hsvToHex(hue, saturation * 0.45, 1);
         const highlightColor = hsvToHex(hue, saturation * 0.3, 1);
