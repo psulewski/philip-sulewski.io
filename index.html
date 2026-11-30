@@ -967,7 +967,9 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
 
         <section class="coauthor-network">
           <h3 class="h3" style="margin-bottom: 20px;">Co-author Network</h3>
-          <div id="coauthor-graph" style="width: 100%; height: 500px; border: 1px solid var(--border-gradient-onyx, #383838); border-radius: 14px; background: var(--bg-gradient-onyx, #2b2b2b);"></div>
+          <div class="coauthor-graph-wrapper">
+            <div id="coauthor-graph" class="coauthor-graph"></div>
+          </div>
         </section>
 
         <!--
@@ -1074,6 +1076,19 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
           </div>
 
           <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Humans predictively process high-level information during active natural vision</h4>
+
+              <span>2026</span>
+
+              <p class="timeline-text">
+                <strong>Kaemmer, L., Amme, C., Sulewski, P., Hebart, M. N., & Kietzmann, T. C.</strong><br>
+                <em>bioRxiv</em>. <a href="https://doi.org/10.64898/2026.11.27.769638" target="_blank">https://doi.org/10.64898/2026.11.27.769638</a>
+              </p>
+
+            </li>
 
             <li class="timeline-item">
 
@@ -2012,7 +2027,7 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
     function initCoauthorNetwork() {
       const container = document.getElementById('coauthor-graph');
 
-      // HSV to RGB conversion
+      // HSV to RGB conversion, returned as [r, g, b] ints (0-255)
       function hsvToRgb(h, s, v) {
         let r, g, b;
         const i = Math.floor(h * 6);
@@ -2028,18 +2043,27 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
           case 4: r = t, g = p, b = v; break;
           case 5: r = v, g = p, b = q; break;
         }
-        return '#' + [r, g, b].map(x => {
-          const hex = Math.round(x * 255).toString(16);
+        return [r, g, b].map(x => Math.round(x * 255));
+      }
+
+      function hsvToHex(h, s, v) {
+        return '#' + hsvToRgb(h, s, v).map(x => {
+          const hex = x.toString(16);
           return hex.length === 1 ? '0' + hex : hex;
         }).join('');
       }
 
+      function hsvToRgba(h, s, v, a) {
+        const [r, g, b] = hsvToRgb(h, s, v);
+        return `rgba(${r}, ${g}, ${b}, ${a})`;
+      }
+
       // Co-author data (surname: [full name, papers with me])
       const coauthors = {
-        'Kietzmann': ['T. C. Kietzmann', 10],
+        'Kietzmann': ['T. C. Kietzmann', 11],
         'König': ['P. König', 9],
-        'Amme': ['C. Amme', 7],
-        'Hebart': ['M. N. Hebart', 4],
+        'Amme': ['C. Amme', 8],
+        'Hebart': ['M. N. Hebart', 5],
         'Spaak': ['E. Spaak', 3],
         'Kriegeskorte': ['N. Kriegeskorte', 2],
         'Nortmann': ['T. Nortmann', 2],
@@ -2047,20 +2071,22 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
         'Rebouillat': ['B. Rebouillat', 1],
         'Peelen': ['M. V. Peelen', 1],
         'Bai': ['S. Bai', 1],
-        'Braatz': ['M. Braatz', 1]
+        'Braatz': ['M. Braatz', 1],
+        'Kaemmer': ['L. Kaemmer', 1]
       };
 
       // Co-author collaboration edges (who appears together on papers)
       const coauthorCollabs = [
         ['Kietzmann', 'König', 7],
-        ['Kietzmann', 'Amme', 6],
-        ['Kietzmann', 'Hebart', 4],
+        ['Kietzmann', 'Amme', 7],
+        ['Kietzmann', 'Hebart', 5],
         ['Kietzmann', 'Spaak', 3],
         ['Kietzmann', 'Kriegeskorte', 2],
         ['Kietzmann', 'Nortmann', 2],
         ['Kietzmann', 'Peelen', 1],
         ['Kietzmann', 'Bai', 1],
         ['Kietzmann', 'Braatz', 1],
+        ['Kietzmann', 'Kaemmer', 1],
         ['König', 'Amme', 6],
         ['König', 'Hebart', 4],
         ['König', 'Spaak', 3],
@@ -2068,12 +2094,14 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
         ['König', 'Peelen', 1],
         ['König', 'Bai', 1],
         ['König', 'Braatz', 1],
-        ['Amme', 'Hebart', 4],
+        ['Amme', 'Hebart', 5],
         ['Amme', 'Spaak', 3],
         ['Amme', 'Braatz', 1],
         ['Amme', 'Peelen', 1],
         ['Amme', 'Bai', 1],
+        ['Amme', 'Kaemmer', 1],
         ['Hebart', 'Spaak', 2],
+        ['Hebart', 'Kaemmer', 1],
         ['Spaak', 'Peelen', 1],
         ['Spaak', 'Bai', 1],
         ['Peelen', 'Bai', 1],
@@ -2086,20 +2114,28 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
           id: 'Sulewski',
           label: 'Sulewski',
           shape: 'dot',
-          size: 35,
+          size: 38,
+          borderWidth: 3,
           color: {
-            background: '#AFC9F0',
-            border: '#7FA0D6',
+            background: '#5fb4ff',
+            border: '#bfe3ff',
             highlight: {
-              background: '#C6DAF7',
-              border: '#AFC9F0'
+              background: '#8ecaff',
+              border: '#eaf6ff'
             }
           },
           font: {
-            size: 16,
-            color: '#4a4a4a',
+            size: 17,
+            color: '#eaf4ff',
             bold: true,
             strokeWidth: 0
+          },
+          shadow: {
+            enabled: true,
+            color: 'rgba(95, 180, 255, 0.85)',
+            size: 28,
+            x: 0,
+            y: 0
           },
           title: 'P. Sulewski'
         }
@@ -2107,18 +2143,22 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
 
       const edges = new vis.DataSet([]);
 
-      // Add co-author nodes with pastel HSV coloring
+      // Add co-author nodes, each a saturated hue from a glowing HSV spectrum
       const coauthorKeys = Object.keys(coauthors);
       const numCoauthors = coauthorKeys.length;
+
+      // base opacity per edge id, restored when the pointer leaves a node
+      const edgeBaseOpacity = {};
 
       coauthorKeys.forEach((surname, index) => {
         const [fullName, papers] = coauthors[surname];
         const hue = index / numCoauthors; // Distribute hue across spectrum
-        const saturation = 0.4;
-        const value = 0.95;
-        const bgColor = hsvToRgb(hue, saturation, value);
-        const borderColor = hsvToRgb(hue, saturation + 0.15, value * 0.85);
-        const highlightColor = hsvToRgb(hue, saturation * 0.7, value);
+        const saturation = 0.72;
+        const value = 1;
+        const bgColor = hsvToHex(hue, saturation, value);
+        const borderColor = hsvToHex(hue, saturation * 0.45, 1);
+        const highlightColor = hsvToHex(hue, saturation * 0.3, 1);
+        const glowColor = hsvToRgba(hue, saturation, value, 0.75);
 
         nodes.add({
           id: surname,
@@ -2135,53 +2175,69 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
           },
           font: {
             size: 13,
-            color: '#4a4a4a',
+            color: '#d7e6f7',
             strokeWidth: 0
+          },
+          shadow: {
+            enabled: true,
+            color: glowColor,
+            size: 14,
+            x: 0,
+            y: 0
           },
           title: `${fullName}: ${papers} publication${papers > 1 ? 's' : ''} with Sulewski`
         });
 
-        // Edge from me to co-author
-        edges.add({
+        // Edge from me to co-author — color inherits the co-author's hue,
+        // reading like a beam flowing out of the center
+        const rootEdgeId = edges.add({
           from: 'Sulewski',
           to: surname,
           value: papers,
-          color: { color: '#666666', highlight: '#999999' },
-          smooth: false
-        });
+          width: 1.5,
+          color: { inherit: 'to', opacity: 0.65, highlight: highlightColor },
+          smooth: { type: 'continuous', roundness: 0.25 },
+          shadow: { enabled: true, color: glowColor, size: 8 }
+        })[0];
+        edgeBaseOpacity[rootEdgeId] = 0.65;
       });
 
       // Add edges between co-authors (scaled by occurrence frequency)
       for (const [author1, author2, papers] of coauthorCollabs) {
-        edges.add({
+        const collabEdgeId = edges.add({
           from: author1,
           to: author2,
           width: 0.5 + papers * 0.5,  // Scale width by number of shared papers
-          color: { color: '#333333', opacity: 0.3, highlight: '#666666' },
-          smooth: false,
-          dashes: true,
+          color: { color: 'rgba(140, 190, 255, 0.4)', highlight: 'rgba(190, 220, 255, 0.9)' },
+          smooth: { type: 'continuous', roundness: 0.15 },
+          dashes: [3, 4],
           title: `${papers} shared publication${papers > 1 ? 's' : ''}`
-        });
+        })[0];
+        edgeBaseOpacity[collabEdgeId] = 0.4;
       }
 
       // Network options
       const options = {
         nodes: {
           borderWidth: 2,
-          borderWidthSelected: 3,
+          borderWidthSelected: 4,
           font: {
             size: 14,
-            color: '#4a4a4a',
+            color: '#d7e6f7',
             face: 'Poppins'
           }
         },
         edges: {
           width: 1,
+          selectionWidth: 2,
           scaling: {
             min: 1,
-            max: 5
+            max: 6
           },
-          smooth: false
+          smooth: {
+            type: 'continuous',
+            roundness: 0.2
+          }
         },
         physics: {
           stabilization: {
@@ -2193,12 +2249,13 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
             centralGravity: 0.3,
             springLength: 120,
             springConstant: 0.04,
-            damping: 0.09
+            damping: 0.09,
+            avoidOverlap: 0.3
           }
         },
         interaction: {
           hover: true,
-          tooltipDelay: 100,
+          tooltipDelay: 80,
           hideEdgesOnDrag: true,
           zoomView: true,
           dragView: true
@@ -2207,6 +2264,26 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
 
       // Create network
       const network = new vis.Network(container, { nodes, edges }, options);
+
+      // Hover-to-focus: dim everything not connected to the hovered node,
+      // so the graph reads like a live signal being traced through the network
+      network.on('hoverNode', function (params) {
+        const connected = new Set(network.getConnectedNodes(params.node));
+        connected.add(params.node);
+
+        nodes.forEach(n => {
+          nodes.update({ id: n.id, opacity: connected.has(n.id) ? 1 : 0.12 });
+        });
+        edges.forEach(e => {
+          const related = e.from === params.node || e.to === params.node;
+          edges.update({ id: e.id, opacity: related ? 1 : 0.05 });
+        });
+      });
+
+      network.on('blurNode', function () {
+        nodes.forEach(n => nodes.update({ id: n.id, opacity: 1 }));
+        edges.forEach(e => edges.update({ id: e.id, opacity: edgeBaseOpacity[e.id] }));
+      });
 
       // Center and fit the network after stabilization
       network.once('stabilizationIterationsDone', function() {
