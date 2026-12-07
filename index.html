@@ -826,6 +826,34 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
         </section>
 
         <!--
+          - retinal sampling video
+        -->
+
+        <section class="dataset-video">
+
+          <h3 class="h3 dataset-section-title">What the retina receives</h3>
+
+          <div class="video-card">
+            <video controls loop muted playsinline preload="metadata"
+                   src="./assets/videos/retinal_sampling_000000078762_warped_scene.mp4"
+                   title="Gaze-contingent retinal sampling of a scene-viewing trial"></video>
+          </div>
+
+          <p class="video-note">
+            The video is driven by eye-tracking samples recorded at 1000&nbsp;Hz during one scene-viewing trial
+            of a pilot recording using the AVS protocol. Left: the scene foveated at the current gaze point.
+            Right: the same scene resampled onto the retina by a ganglion-cell density model. Scene: MS-COCO
+            image <code>000000078762</code>,
+            <a href="http://farm4.staticflickr.com/3468/3908457423_968f115f80_z.jpg" target="_blank" rel="noopener">source photo</a>
+            licensed <a href="http://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;2.0</a>
+            via Flickr. Rendered with
+            <a href="https://github.com/dannydacosta/RetinalSampling" target="_blank" rel="noopener">RetinalSampling</a>
+            (GPL-3.0). The peripheral blur is tuned for visibility rather than as a literal acuity model.
+          </p>
+
+        </section>
+
+        <!--
           - what's inside
         -->
 

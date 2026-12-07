@@ -2116,6 +2116,68 @@ textarea.form-input::-webkit-resizer { display: none; }
   text-decoration: underline;
 }
 
+/* retinal sampling video */
+
+.dataset-video { margin-bottom: 30px; }
+
+.video-card {
+  position: relative;
+  background: var(--border-gradient-onyx);
+  padding: 8px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  z-index: 1;
+}
+
+.video-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.video-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: hsl(0, 0%, 0%);
+}
+
+.video-note {
+  margin-top: 12px;
+  color: var(--light-gray);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+  line-height: 1.8;
+}
+
+.video-note a {
+  color: var(--avs-accent);
+  text-decoration: none;
+}
+
+.video-note a:hover,
+.video-note a:focus-visible {
+  color: var(--avs-accent-hover);
+  text-decoration: underline;
+}
+
+.video-note code {
+  display: inline;
+  padding: 1px 5px;
+  border: 1px solid var(--jet);
+  border-radius: 5px;
+  background: var(--avs-code-head-bg);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--fs-8);
+  color: var(--avs-code-fg);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
 /* what's inside */
 
 .dataset-contents,
