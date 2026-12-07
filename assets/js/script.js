@@ -253,3 +253,24 @@ for (let i = 0; i < copyButtons.length; i++) {
 
   });
 }
+
+
+// Footnote links. These deliberately do NOT change window.location.hash:
+// activatePage() clears the "active" class from every page before returning
+// false for an unknown name, so a hash like #fn-retina would blank the site.
+document.addEventListener("click", function (event) {
+
+  const link = event.target.closest("[data-footnote-link]");
+  if (!link) return;
+
+  const target = document.querySelector(link.getAttribute("href"));
+  if (!target) return;
+
+  event.preventDefault();
+  target.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  target.classList.remove("footnote-target");
+  void target.offsetWidth;
+  target.classList.add("footnote-target");
+
+});

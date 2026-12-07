@@ -2178,6 +2178,72 @@ textarea.form-input::-webkit-resizer { display: none; }
   overflow-wrap: break-word;
 }
 
+/* footnotes */
+
+.footnotes {
+  margin-bottom: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--jet);
+}
+
+.footnote-list {
+  margin: 0;
+  padding-left: 18px;
+  list-style: decimal;
+}
+
+.footnote-list li {
+  color: var(--light-gray);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+  line-height: 1.8;
+}
+
+.footnote-list li::marker { color: var(--light-gray-70); }
+
+.footnote-list a,
+.footnote-ref a {
+  color: var(--avs-accent);
+  text-decoration: none;
+}
+
+.footnote-list a:hover,
+.footnote-list a:focus-visible,
+.footnote-ref a:hover,
+.footnote-ref a:focus-visible {
+  color: var(--avs-accent-hover);
+  text-decoration: underline;
+}
+
+.footnote-ref {
+  font-size: var(--fs-8);
+  line-height: 0;
+  vertical-align: super;
+}
+
+.footnote-list code {
+  display: inline;
+  padding: 1px 5px;
+  border: 1px solid var(--jet);
+  border-radius: 5px;
+  background: var(--avs-code-head-bg);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: var(--fs-8);
+  color: var(--avs-code-fg);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.footnote-target {
+  animation: footnote-flash 1.6s ease;
+  border-radius: 4px;
+}
+
+@keyframes footnote-flash {
+  0%, 60% { background: var(--avs-accent-soft); }
+  100% { background: transparent; }
+}
+
 /* what's inside */
 
 .dataset-contents,

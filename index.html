@@ -831,7 +831,7 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
 
         <section class="dataset-video">
 
-          <h3 class="h3 dataset-section-title">What the retina receives</h3>
+          <h3 class="h3 dataset-section-title">Visual intelligence in action</h3>
 
           <div class="video-card">
             <video controls loop muted playsinline preload="metadata"
@@ -840,15 +840,8 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
           </div>
 
           <p class="video-note">
-            The video is driven by eye-tracking samples recorded at 1000&nbsp;Hz during one scene-viewing trial
-            of a pilot recording using the AVS protocol. Left: the scene foveated at the current gaze point.
-            Right: the same scene resampled onto the retina by a ganglion-cell density model. Scene: MS-COCO
-            image <code>000000078762</code>,
-            <a href="http://farm4.staticflickr.com/3468/3908457423_968f115f80_z.jpg" target="_blank" rel="noopener">source photo</a>
-            licensed <a href="http://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;2.0</a>
-            via Flickr. Rendered with
-            <a href="https://github.com/dannydacosta/RetinalSampling" target="_blank" rel="noopener">RetinalSampling</a>
-            (GPL-3.0). The peripheral blur is tuned for visibility rather than as a literal acuity model.
+            Left: the scene foveated at the current gaze point. Right: the same scene resampled onto the
+            retina by a ganglion-cell density model.<sup class="footnote-ref"><a href="#fn-retina" data-footnote-link>1</a></sup>
           </p>
 
         </section>
@@ -974,6 +967,29 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
             </p>
 
           </div>
+
+        </section>
+
+        <!--
+          - footnotes
+        -->
+
+        <section class="footnotes">
+
+          <ol class="footnote-list">
+
+            <li id="fn-retina">
+              The video shows my own eye movements, recorded at 1000&nbsp;Hz and played back in real time.
+              The scene is MS-COCO image <code>000000078762</code>, shown at the size used in the MEG
+              experiment (947&nbsp;&times;&nbsp;710&nbsp;px, 30.6&deg; of visual angle wide). The
+              <a href="http://farm4.staticflickr.com/3468/3908457423_968f115f80_z.jpg" target="_blank" rel="noopener">source photo</a>
+              is licensed <a href="http://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;2.0</a>
+              via Flickr. Rendered with
+              <a href="https://github.com/dannydacosta/RetinalSampling" target="_blank" rel="noopener">RetinalSampling</a>
+              (GPL-3.0). The peripheral blur is tuned for visibility rather than as a literal acuity model.
+            </li>
+
+          </ol>
 
         </section>
 
@@ -2332,6 +2348,9 @@ raw = avs.load_meg_raw(subject_id=1, session=1, run=1, preload=True)</code></pre
       // Center and fit the network after stabilization
       network.once('stabilizationIterationsDone', function() {
         network.fit();
+        // Freeze the layout. barnesHut keeps nudging the nodes after
+        // stabilization, which reads as the graph drifting on its own.
+        network.setOptions({ physics: false });
       });
 
       // The Publications tab is hidden (display: none) on initial page load,
